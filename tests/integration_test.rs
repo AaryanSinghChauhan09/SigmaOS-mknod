@@ -106,7 +106,14 @@ fn binary_differential_matrix() {
     fs::create_dir_all(&so).unwrap();
     #[cfg(unix)]
     {
-        std::os::unix::fs::symlink("/usr/bin/mknod", gn.join("mknod")).unwrap();
+        // Prefer the pinned GNU coreutils 9.4 provider installed by CI;
+        // fall back to the host binary for local runs.
+        let gnu = ["/opt/gnu94/usr/bin/mknod", "/usr/bin/mknod"]
+            .iter()
+            .find(|p| std::path::Path::new(p).exists())
+            .map(|s| s.to_string())
+            .unwrap_or_else(|| "mknod".to_string());
+        std::os::unix::fs::symlink(gnu, gn.join("mknod")).unwrap();
         let exe = env!("CARGO_BIN_EXE_mknod");
         std::os::unix::fs::symlink(exe, so.join("mknod")).unwrap();
     }
