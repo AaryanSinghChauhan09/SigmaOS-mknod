@@ -23,4 +23,12 @@ cargo fmt --check
 
 ## Component notes
 
-- mknod(1)-compatible filesystem operation
+- mknod(1)-compatible special-file creation
+- Faithful port of GNU coreutils mknod.c: getopt_long "m:Z" emulation,
+  --context optional arg with SELinux/SMACK probing, -m via the shared
+  modechange engine (mode_compile/mode_adjust) + post-create lchmod,
+  TYPE first-char dispatch (b/c/u/p), base-0 xstrtoumax major/minor
+  parsing (0x=hex, 0=octal, else decimal), GNU-exact operand-count
+  diagnostics ("Special files require..." / "Fifos do not have...").
+- Differential contract: stdout/stderr/exit + resulting node
+  type/mode byte-identical to GNU mknod 9.4.
