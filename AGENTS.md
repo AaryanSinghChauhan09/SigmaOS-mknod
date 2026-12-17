@@ -32,3 +32,7 @@ cargo fmt --check
   diagnostics ("Special files require..." / "Fifos do not have...").
 - Differential contract: stdout/stderr/exit + resulting node
   type/mode byte-identical to GNU mknod 9.4.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-mknod-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
