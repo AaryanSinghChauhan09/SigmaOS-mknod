@@ -1,6 +1,6 @@
 ---
 name: sigmaos-mknod-maintenance
-description: Maintain SigmaOS-mknod (system): mknod(1)-compatible filesystem operation
+description: "Maintain SigmaOS-mknod (system): mknod(1)-compatible filesystem operation"
 ---
 
 # SigmaOS-mknod Maintenance & Parity Skill
