@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  mknod
+- Provides:  `mknod`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
